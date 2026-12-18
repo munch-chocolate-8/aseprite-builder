@@ -86,7 +86,7 @@ jobs:
         run: |
           if [[ "${{ runner.os }}" == "Windows" ]] ; then
             curl.exe -L -O https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-Windows-Release-x64.zip
-            unzip Skia-Windows-Release-x64.zip -d skia
+            mkdir -p skia && tar -xf Skia-Windows-Release-x64.zip -C skia
 
           elif [[ "${{ runner.os }}" == "macOS" ]] ; then
             wget https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-macOS-Release-arm64.zip
